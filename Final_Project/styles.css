@@ -1,0 +1,484 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #171a19;
+    color: #f2f2f2;
+    line-height: 1.6;
+}
+
+
+
+.etusivu {
+    min-height: 450px;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.7)),
+        url("Kuvat/FB773F07-2534-4AC9-AF0E-B126FB0E3651_1_102_a.jpeg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px;
+}
+
+.etusivu h1 {
+    font-size: 48px;
+    margin-bottom: 5px;
+}
+
+.etusivu p {
+    font-size: 18px;
+}
+
+
+
+.sivuotsikko {
+    background-color: #222927;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.sivuotsikko h1 {
+    font-size: 36px;
+}
+
+
+
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+}
+
+nav a:hover {
+    color: #b7c9ad;
+}
+
+
+
+main {
+    max-width: 1100px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.esittely {
+    max-width: 750px;
+    margin: 0 auto 50px;
+    text-align: center;
+}
+
+.esittely h2,
+.nostot h2 {
+    font-size: 28px;
+}
+
+.nostot {
+    text-align: center;
+}
+
+
+
+.kuvarivi {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin: 25px 0;
+}
+
+
+
+.galleria {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+
+.kuvakortti {
+    background-color: #252b28;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.kuvakortti h2 {
+    font-size: 21px;
+}
+
+.kuvakortti p {
+    color: #d0d0d0;
+}
+
+
+
+.galleria .kuvakortti {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.galleria .kuvakortti .linkki {
+    margin-top: auto;
+    align-self: flex-start;
+}
+
+
+.kuva {
+    position: relative;
+    overflow: hidden;
+    border-radius: 6px;
+}
+
+.kuva img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s;
+}
+
+.kuva img:hover {
+    transform: scale(1.04);
+}
+
+
+.vesileima {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    color: white;
+    font-size: 13px;
+    opacity: 0.8;
+    text-shadow: 1px 1px 3px black;
+    pointer-events: none;
+}
+
+
+.linkki {
+    display: inline-block;
+    background-color: #71866c;
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+.linkki:hover {
+    background-color: #879d80;
+}
+
+
+
+.kuvanakyma {
+    display: none;
+}
+
+.kuvanakyma:target {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.95);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-y: auto;
+}
+
+
+
+.kuvanakyma-sisalto {
+    position: relative;
+    max-width: 850px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    text-align: center;
+    color: white;
+    padding: 45px 15px 20px;
+    margin: auto;
+}
+
+
+.kuvanakyma-sisalto img {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 90%;
+    max-height: 55vh;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
+
+.kuvanakyma-sisalto h2 {
+    margin-top: 15px;
+}
+
+.kuvanakyma-sisalto p {
+    line-height: 1.6;
+}
+
+
+
+.sulje {
+    position: absolute;
+    top: 0;
+    right: 5px;
+    z-index: 10;
+    display: block;
+    color: white;
+    text-decoration: none;
+    font-size: 40px;
+    line-height: 1;
+    padding: 5px 12px;
+}
+
+.sulje:hover {
+    color: #b7c9ad;
+}
+
+
+.kuvanavigointi {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.kuvanavigointi a,
+.sivunavigointi a {
+    color: white;
+    background-color: #333;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.kuvanavigointi a:hover,
+.sivunavigointi a:hover {
+    background-color: #555;
+}
+
+
+.sivunavigointi {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 40px auto;
+    max-width: 900px;
+    padding: 0 20px;
+}
+
+
+footer {
+    background-color: #222927;
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    color: #cccccc;
+}
+
+
+@media screen and (max-width: 900px) {
+
+    .galleria {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .kuvarivi {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .etusivu h1 {
+        font-size: 38px;
+    }
+}
+
+
+@media screen and (max-width: 560px) {
+
+    .galleria,
+    .kuvarivi {
+        grid-template-columns: 1fr;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .etusivu h1 {
+        font-size: 32px;
+    }
+
+    .sivuotsikko h1 {
+        font-size: 28px;
+    }
+
+    main {
+        padding: 25px 15px;
+    }
+
+    .sivunavigointi {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .kuvanakyma {
+        padding: 10px;
+    }
+
+    .kuvanakyma-sisalto {
+        padding: 45px 5px 15px;
+    }
+
+    .kuvanakyma-sisalto img {
+        max-width: 100%;
+        max-height: 50vh;
+    }
+}
+
+
+.galleriasivu {
+    min-height: 100vh;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.75)),
+        url("Kuvat/5A68806E-369D-4E4C-91E9-C00169BD5A38_1_102_a.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+.galleriasivu .kuvakortti {
+    background-color: rgba(37, 43, 40, 0.85);
+}
+
+
+.galleriasivu .sivunavigointi a {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+
+
+
+.luontosivu {
+    min-height: 100vh;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.75)),
+        url("Kuvat/02A2A19D-21E8-4DA8-B1DE-7377D669581F_1_102_o.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+.luontosivu .esittely {
+    background-color: rgba(0, 0, 0, 0.45);
+    padding: 30px;
+    border-radius: 10px;
+    color: white;
+}
+
+.luontosivu .esittely p {
+    color: white;
+}
+
+
+.luontosivu .sivunavigointi a {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+
+.vuodenaikasivu {
+    min-height: 100vh;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.75)),
+        url("Kuvat/C75ACA69-BF91-45ED-A173-AAEF578F1182.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+.vuodenaikasivu .esittely {
+    background-color: rgba(0, 0, 0, 0.45);
+    padding: 30px;
+    border-radius: 10px;
+    color: white;
+}
+
+.vuodenaikasivu .esittely p {
+    color: white;
+}
+
+
+.vuodenaikasivu .sivunavigointi a {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+
+
+.kiitossivu {
+    min-height: 100vh;
+    background-image:
+        linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.75)),
+        url("Kuvat/FCF9A206-5F40-4447-9B83-54D9DD7D1C64.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+
+
+.kiitossivu .esittely {
+    background-color: rgba(0, 0, 0, 0.45);
+    padding: 30px;
+    border-radius: 10px;
+    color: white;
+}
+
+.kiitossivu .esittely p {
+    color: white;
+}
+
+
+.kiitossivu .sivunavigointi a {
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+
+@media screen and (max-width: 560px) {
+
+    .kiitossivu {
+        background-attachment: scroll;
+    }
+
+    .kiitossivu .esittely {
+        padding: 20px 15px;
+    }
+}
+
